@@ -2,13 +2,6 @@
 
 version: 2
 updates:
-  - package-ecosystem: bun
-    directory: .github/actions/codex
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 0
   - package-ecosystem: cargo
     directories:
       - codex-rs
@@ -26,7 +19,9 @@ updates:
       default-days: 7
     open-pull-requests-limit: 0
   - package-ecosystem: docker
-    directory: codex-cli
+    directories:
+      - .devcontainer
+      - .github/workflows
     schedule:
       interval: weekly
     cooldown:
